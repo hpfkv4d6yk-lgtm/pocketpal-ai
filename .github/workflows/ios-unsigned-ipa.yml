@@ -31,6 +31,7 @@ jobs:
           cp ios/Config/Env.xcconfig.example ios/Config/Env.xcconfig && WORKSPACE=$(ls -d ios/*.xcworkspace | head -1)
           SCHEME=$(basename "$WORKSPACE" .xcworkspace)
           echo "Workspace $WORKSPACE scheme $SCHEME"
+          test -f ios/GoogleService-Info.plist || plutil -create xml1 ios/GoogleService-Info.plist
           xcodebuild archive -workspace "$WORKSPACE" -scheme "$SCHEME" \
             -sdk iphoneos -destination "generic/platform=iOS" -configuration Release \
             -derivedDataPath DerivedData -archivePath build/App.xcarchive \

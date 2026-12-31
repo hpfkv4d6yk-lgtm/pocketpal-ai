@@ -26,7 +26,7 @@ jobs:
           ls
       - name: Archive unsigned
         run: |
-          WORKSPACE=$(ls -d ios/*.xcworkspace | head -1)
+          cp ios/Config/Env.xcconfig.example ios/Config/Env.xcconfig && WORKSPACE=$(ls -d ios/*.xcworkspace | head -1)
           SCHEME=$(basename "$WORKSPACE" .xcworkspace)
           echo "Workspace $WORKSPACE scheme $SCHEME"
           xcodebuild archive -workspace "$WORKSPACE" -scheme "$SCHEME" \

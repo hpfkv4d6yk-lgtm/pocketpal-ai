@@ -32,6 +32,7 @@ jobs:
           SCHEME=$(basename "$WORKSPACE" .xcworkspace)
           echo "Workspace $WORKSPACE scheme $SCHEME"
           test -f ios/GoogleService-Info.plist || plutil -create xml1 ios/GoogleService-Info.plist
+          export NODE_OPTIONS=--max-old-space-size=8192
           xcodebuild archive -workspace "$WORKSPACE" -scheme "$SCHEME" \
             -sdk iphoneos -destination "generic/platform=iOS" -configuration Release \
             -derivedDataPath DerivedData -archivePath build/App.xcarchive \

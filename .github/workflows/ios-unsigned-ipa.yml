@@ -14,6 +14,7 @@ jobs:
           ls /Applications | grep -i xcode || true
           sudo xcode-select -s /Applications/Xcode_26.3.app/Contents/Developer
           xcodebuild -version
+          xcodebuild -downloadComponent MetalToolchain
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc

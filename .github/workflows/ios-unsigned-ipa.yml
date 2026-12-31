@@ -1,0 +1,46 @@
+name: iOS Unsigned IPA
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - name: Show Xcode
+        run: |
+          ls /Applications | grep -i xcode || true
+          xcodebuild -version
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: yarn
+      - name: Install JS deps
+        run: yarn install --frozen-lockfile
+      - name: Pod install
+        run: |
+          cd ios
+          pod install
+          ls
+      - name: Archive unsigned
+        run: |
+          WORKSPACE=$(ls -d ios/*.xcworkspace | head -1)
+          SCHEME=$(basename "$WORKSPACE" .xcworkspace)
+          echo "Workspace $WORKSPACE scheme $SCHEME"
+          xcodebuild archive -workspace "$WORKSPACE" -scheme "$SCHEME" \
+            -sdk iphoneos -destination "generic/platform=iOS" -configuration Release \
+            -derivedDataPath DerivedData -archivePath build/App.xcarchive \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=""
+      - name: Package IPA
+        run: |
+          mkdir -p build/Payload
+          cp -R build/App.xcarchive/Products/Applications/*.app build/Payload/
+          cd build && zip -qry PocketMoE-Unsigned.ipa Payload && ls -lh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PocketMoE-Unsigned
+          path: build/PocketMoE-Unsigned.ipa
+          retention-days: 5
+          if-no-files-found: error

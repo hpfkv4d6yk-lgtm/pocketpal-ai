@@ -32,12 +32,12 @@ export const useDeepLinking = () => {
         const pal = palStore.pals.find(p => p.id === palId);
 
         if (!pal) {
-          console.error(`Pal not found: ${palId} (${palName})`);
+          console.error(`Local Model Not Found: ${palId} (${palName})`);
 
           // Show user-friendly error message
           Alert.alert(
-            'Pal Not Found',
-            `The pal "${palName || palId}" could not be found. It may have been deleted or is not available on this device.`,
+            'Local Model Not Found',
+            `The local model "${palName || palId}" could not be found. It may have been deleted or is not available on this device.`,
             [{text: 'OK'}],
           );
           return;
@@ -48,7 +48,7 @@ export const useDeepLinking = () => {
           deepLinkStore.setPendingMessage(message);
         }
 
-        // Set the pal as active
+        // Set The local model as active
         await chatSessionStore.setActivePal(pal.id);
 
         // Navigate to chat screen with proper typing

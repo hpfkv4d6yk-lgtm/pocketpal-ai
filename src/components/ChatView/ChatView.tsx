@@ -1166,9 +1166,7 @@ export const ChatView = observer(
     }, []);
 
     // ============ COMPUTED VALUES ============
-    const inputBackgroundColor = activePal?.color?.[1]
-      ? activePal.color?.[1]
-      : theme.colors.surface;
+    const inputBackgroundColor = activePal?.color?.[1] ? activePal.color?.[1] : theme.colors.surface;
 
     // Soft cap: warn the user before the 5th HTML preview in this session.
     // Memory pressure on budget Android becomes a hazard above 5 WebViews;
@@ -1198,7 +1196,7 @@ export const ChatView = observer(
     return (
       <UserContext.Provider value={user}>
         <View
-          style={[styles.container, {backgroundColor: inputBackgroundColor}]}
+          style={[styles.container, {backgroundColor: 'transparent'}]}
           onLayout={onLayout}>
           {/* Header */}
           <View style={styles.headerWrapper}>
@@ -1216,7 +1214,7 @@ export const ChatView = observer(
               style={[
                 styles.inputContainer,
                 inputContainerAnimatedStyle,
-                {backgroundColor: inputBackgroundColor},
+                {backgroundColor: 'transparent'},
               ]}>
               <BannerRow
                 messages={messages}
@@ -1276,8 +1274,7 @@ export const ChatView = observer(
             !isStreaming &&
             !voiceModeOpen &&
             modelStore.activeModelId !== undefined &&
-            activePal?.greeting?.suggestedPrompts &&
-            activePal.greeting.suggestedPrompts.length > 0 ? (
+            true ? (
               <Reanimated.View
                 pointerEvents="box-none"
                 style={[
@@ -1286,7 +1283,7 @@ export const ChatView = observer(
                   {bottom: chatInputHeight.height},
                 ]}>
                 <SuggestedPromptsRow
-                  prompts={activePal.greeting.suggestedPrompts}
+                  prompts={activePal?.greeting?.suggestedPrompts?.length ? activePal.greeting.suggestedPrompts : ['Prepare a plan','Plan my day','Code something','Analyse this']}
                   onSelect={prompt =>
                     wrappedOnSendPress({type: 'text', text: prompt})
                   }

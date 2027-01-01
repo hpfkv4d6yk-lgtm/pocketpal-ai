@@ -70,7 +70,7 @@ export const createStyles = ({theme}: {theme: Theme}) =>
     chatContainer: {
       flex: 1,
       position: 'relative',
-      backgroundColor: theme.colors.background,
+      backgroundColor: 'transparent',
       zIndex: 0,
     },
     headerWrapper: {

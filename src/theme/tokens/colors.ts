@@ -26,10 +26,10 @@ import {TokenColors} from './types';
 
 // Light base colors (verbatim from src/utils/theme.ts:111-147).
 const LIGHT_PRIMARY = '#111111';
-const LIGHT_SECONDARY = '#7c4dff';
+const LIGHT_SECONDARY = '#111111';
 const LIGHT_TERTIARY = '#8b5cf6';
 const LIGHT_ERROR = '#FF653F';
-const LIGHT_BACKGROUND = '#f6f0fd';
+const LIGHT_BACKGROUND = '#e3efff';
 const LIGHT_ON_BACKGROUND = '#111111';
 const LIGHT_SURFACE = '#ffffff';
 const LIGHT_ON_SURFACE = '#333333';
@@ -47,7 +47,7 @@ export const lightColors: TokenColors = {
   onSecondaryContainer: '#424242',
   tertiary: LIGHT_TERTIARY,
   onTertiary: '#FFFFFF',
-  tertiaryContainer: '#F1F3FF',
+  tertiaryContainer: '#ffffff',
   onTertiaryContainer: '#013332',
   error: LIGHT_ERROR,
   onError: '#FFFFFF',
@@ -138,15 +138,15 @@ export const lightColors: TokenColors = {
   statusLoaded: '#1e9e4f',
 
   // Buttons
-  btnPrimaryBg: '#eff6ff',
-  btnPrimaryBorder: '#bfdbff',
-  btnPrimaryText: '#1447e6',
-  btnReadyBg: '#ecfdf5',
-  btnReadyBorder: '#bbf7d0',
-  btnReadyText: '#047857',
-  btnDownloadBg: '#ecfdf5',
-  btnDownloadBorder: '#bbf7d0',
-  btnDownloadText: '#047857',
+  btnPrimaryBg: '#111111',
+  btnPrimaryBorder: '#111111',
+  btnPrimaryText: '#ffffff',
+  btnReadyBg: '#ffffff',
+  btnReadyBorder: '#111111',
+  btnReadyText: '#111111',
+  btnDownloadBg: '#111111',
+  btnDownloadBorder: '#111111',
+  btnDownloadText: '#ffffff',
 
   // Icons
   iconModelTypeText: '#3b82f6',
@@ -165,8 +165,8 @@ export const lightColors: TokenColors = {
 // differs visibly from the current dark Theme value, the current value
 // wins to avoid visual regression (tracked as a designer follow-up).
 const DARK_PRIMARY = '#DADDE6';
-const DARK_SECONDARY = '#95ABE6';
-const DARK_TERTIARY = '#80E6E4';
+const DARK_SECONDARY = '#ffffff';
+const DARK_TERTIARY = '#cccccc';
 const DARK_ERROR = '#FF653F';
 const DARK_BACKGROUND = '#121016';
 const DARK_ON_BACKGROUND = '#ffffff';
@@ -277,15 +277,15 @@ export const darkColors: TokenColors = {
   statusLoaded: '#34c768',
 
   // Buttons
-  btnPrimaryBg: '#0f1629',
-  btnPrimaryBorder: '#192645',
-  btnPrimaryText: '#93c5fd',
-  btnReadyBg: '#052e16',
-  btnReadyBorder: '#166534',
-  btnReadyText: '#6ee7b7',
-  btnDownloadBg: '#0a1f17',
-  btnDownloadBorder: '#143d2d',
-  btnDownloadText: '#34d399',
+  btnPrimaryBg: '#ffffff',
+  btnPrimaryBorder: '#ffffff',
+  btnPrimaryText: '#111111',
+  btnReadyBg: '#111111',
+  btnReadyBorder: '#ffffff',
+  btnReadyText: '#ffffff',
+  btnDownloadBg: '#ffffff',
+  btnDownloadBorder: '#ffffff',
+  btnDownloadText: '#111111',
 
   // Icons
   iconModelTypeText: '#93c5fd',

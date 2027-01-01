@@ -22,6 +22,10 @@ import {L10nContext} from '../../utils';
 import {t} from '../../locales';
 import {ROUTES} from '../../utils/navigationConstants';
 import {exportChatSession} from '../../utils/exportUtils';
+import LinearGradient from 'react-native-linear-gradient';
+import {sidebarState, SIDEBAR_WIDE_BREAKPOINT} from './sidebarState';
+import {useWindowDimensions} from 'react-native';
+import {GridIcon} from '../../assets/icons';
 
 // Check if app is in debug mode
 // Session item props interface
@@ -306,6 +310,8 @@ export const SidebarContent: React.FC<DrawerContentComponentProps> = observer(
     const styles = createStyles(theme);
     const l10n = useContext(L10nContext);
     const insets = useSafeAreaInsets();
+    const {width: windowWidth} = useWindowDimensions();
+    const isWide = windowWidth >= SIDEBAR_WIDE_BREAKPOINT;
 
     // Convert groupedSessions to SectionList format
     // observer() HOC handles MobX reactivity, transformation is cheap
@@ -343,9 +349,11 @@ export const SidebarContent: React.FC<DrawerContentComponentProps> = observer(
     const navigateTo = React.useCallback(
       (route: string) => {
         props.navigation.navigate(route);
-        props.navigation.closeDrawer();
+        if (!isWide) {
+          props.navigation.closeDrawer();
+        }
       },
-      [props.navigation],
+      [props.navigation, isWide],
     );
 
     const handleSessionPress = React.useCallback(
@@ -547,6 +555,11 @@ export const SidebarContent: React.FC<DrawerContentComponentProps> = observer(
             <SettingsIcon width={22} height={22} stroke={theme.colors.primary} />
           </Pressable>
           <Text style={styles.locallyTitle}>Pocket-MoE</Text>
+          <Pressable testID="drawer-collapse" accessibilityLabel="Hide sidebar"
+            onPress={() => { sidebarState.setOpen(false); if (!isWide) { props.navigation.closeDrawer(); } }}
+            style={styles.gearCircle}>
+            <GridIcon width={20} height={20} stroke={theme.colors.primary} />
+          </Pressable>
         </View>
         <TextInput
           value={search}
@@ -569,6 +582,11 @@ export const SidebarContent: React.FC<DrawerContentComponentProps> = observer(
 
     return (
       <GestureHandlerRootView style={styles.sidebarContainer}>
+        <LinearGradient
+          colors={['#d9c2f2', '#e9dcfa', '#f6f0fd', '#ffffff']}
+          locations={[0, 0.35, 0.7, 1]}
+          style={styles.gradientFill}
+        />
         <View
           style={[
             styles.contentWrapper,

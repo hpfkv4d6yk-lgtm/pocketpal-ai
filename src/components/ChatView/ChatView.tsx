@@ -1283,7 +1283,7 @@ export const ChatView = observer(
                   {bottom: chatInputHeight.height},
                 ]}>
                 <SuggestedPromptsRow
-                  prompts={activePal?.greeting?.suggestedPrompts?.length ? activePal.greeting.suggestedPrompts : ['Prepare a plan','Plan my day','Code something','Analyse this']}
+                  prompts={['Prepare a plan','Plan my day','Code something','Analyse this']}
                   onSelect={prompt =>
                     wrappedOnSendPress({type: 'text', text: prompt})
                   }

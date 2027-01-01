@@ -1,5 +1,6 @@
 import React, {useState, useContext, useEffect} from 'react';
-import {FlatList, RefreshControl, Platform, Alert, View} from 'react-native';
+import {FlatList, RefreshControl, Platform, Alert, View, Pressable} from 'react-native';
+import {Text} from 'react-native-paper';
 
 import {reaction, computed} from 'mobx';
 import {v4 as uuidv4} from 'uuid';
@@ -33,6 +34,31 @@ import {isSafePathSegment} from '../../utils/pathGuard';
 import {excludeModelsFromBackup} from '../../utils/backupExclusion';
 import {ErrorState} from '../../utils/errors';
 
+
+// --- Locally-style featured series (phase 4) ---
+// Group catalogue models into plain-language families. Technical detail
+// (quant, file, RAM) stays inside the expanded ModelCard, not the header.
+type SeriesInfo = {name: string; icon: string; blurb: string; recommended?: boolean};
+const SERIES: {match: RegExp; info: SeriesInfo}[] = [
+  {match: /bonsai/i, info: {name: 'Bonsai', icon: '🌿', blurb: 'PrismML ultra-efficient models, built for fast on-device answers.', recommended: true}},
+  {match: /lfm\s?3|lfm3/i, info: {name: 'LFM 3', icon: '◆', blurb: 'Liquid AI hybrid series, designed for on-device use, text and vision.'}},
+  {match: /lfm\s?2\.5|lfm2\.5/i, info: {name: 'LFM 2.5', icon: '◆', blurb: 'Liquid AI hybrid series, stronger than LFM 2 at the same size.', recommended: true}},
+  {match: /minicpm/i, info: {name: 'MiniCPM 5', icon: '▦', blurb: 'Compact models that punch above their size, good for documents.'}},
+  {match: /qwen/i, info: {name: 'Qwen3.5', icon: '◐', blurb: 'Alibaba all-rounders, strong chat and reasoning for their size.'}},
+  {match: /gemma/i, info: {name: 'Gemma', icon: '✦', blurb: 'Google open models, friendly general chat on device.'}},
+  {match: /spark/i, info: {name: 'Spark', icon: '✧', blurb: 'Small fast models for everyday questions.'}},
+  {match: /granite/i, info: {name: 'Granite', icon: '⬢', blurb: 'IBM models, tidy and reliable for work tasks.'}},
+  {match: /smollm/i, info: {name: 'SmolLM', icon: '○', blurb: 'Tiny models for the lightest phones.'}},
+  {match: /ministral|mistral/i, info: {name: 'Ministral', icon: '≋', blurb: 'Mistral small models with strong instruction following.'}},
+  {match: /aya/i, info: {name: 'Tiny Aya', icon: '◎', blurb: 'Multilingual small models.'}},
+];
+const seriesOf = (model: Model): SeriesInfo => {
+  const hit = SERIES.find(x => x.match.test(model.name));
+  if (hit) { return hit.info; }
+  const first = model.name.split(/[\s-]/)[0] || 'Other';
+  return {name: first, icon: '○', blurb: 'Local models ready to install.'};
+};
+
 export const ModelsScreen: React.FC = observer(() => {
   const l10n = useContext(L10nContext);
   const [refreshing, setRefreshing] = useState<boolean>(false);
@@ -54,6 +80,7 @@ export const ModelsScreen: React.FC = observer(() => {
   const [serverDetailsSheetVisible, setServerDetailsSheetVisible] =
     useState(false);
   const [selectedServerId, setSelectedServerId] = useState<string | null>(null);
+  const [expandedSeries, setExpandedSeries] = useState<Record<string, boolean>>({});
 
   const theme = useTheme();
   const styles = createStyles(theme);
@@ -346,6 +373,48 @@ export const ModelsScreen: React.FC = observer(() => {
     uiStore.setValue('modelsScreen', 'expandedGroups', updatedExpandedGroups);
   };
 
+  const renderSeriesCard = (info: SeriesInfo, items: Model[]) => {
+    const expanded = !!expandedSeries[info.name];
+    const tags: {label: string; bg: string; fg: string}[] = [];
+    if (items.some(m => m.supportsThinking)) { tags.push({label: '💡 Thinking', bg: '#f3d9f7', fg: '#a21caf'}); }
+    if (items.some(m => m.supportsMultimodal)) { tags.push({label: '👁 Vision', bg: '#fef3c7', fg: '#b45309'}); }
+    if (info.recommended) { tags.push({label: '✓ Recommended', bg: '#d1fae5', fg: '#047857'}); }
+    return (
+      <View key={info.name} style={styles.seriesCard}>
+        <Pressable
+          testID={`series-${info.name}`}
+          onPress={() => setExpandedSeries(prev => ({...prev, [info.name]: !prev[info.name]}))}
+          style={styles.seriesHeader}>
+          <View style={styles.seriesText}>
+            <Text style={styles.seriesName}>{info.icon}  {info.name}</Text>
+            <Text style={styles.seriesBlurb}>{info.blurb}</Text>
+            <Text style={styles.seriesCount}>{items.length} model{items.length === 1 ? '' : 's'}</Text>
+            {tags.length > 0 && (
+              <View style={styles.tagRow}>
+                {tags.map(tag => (
+                  <View key={tag.label} style={[styles.tagPill, {backgroundColor: tag.bg}]}>
+                    <Text style={[styles.tagText, {color: tag.fg}]}>{tag.label}</Text>
+                  </View>
+                ))}
+              </View>
+            )}
+          </View>
+          <Text style={styles.seriesChevron}>{expanded ? '⌄' : '›'}</Text>
+        </Pressable>
+        {expanded &&
+          items.map(subItem => (
+            <ModelCard
+              key={subItem.id}
+              model={subItem}
+              activeModelId={activeModelId}
+              onOpenSettings={() => handleOpenSettings(subItem)}
+              onOpenServerDetails={handleOpenServerDetails}
+            />
+          ))}
+      </View>
+    );
+  };
+
   const renderGroupHeader = ({item: group}) => {
     const isExpanded = expandedGroups[group.type];
     const displayName = filters.includes('grouped')
@@ -356,6 +425,23 @@ export const ModelsScreen: React.FC = observer(() => {
       group.type === UIStore.GROUP_KEYS.AVAILABLE_TO_DOWNLOAD
         ? l10n.models.labels.useAddButtonForMore
         : undefined;
+    // Featured series presentation for the download catalogue.
+    if (!filters.includes('grouped') && group.type === UIStore.GROUP_KEYS.AVAILABLE_TO_DOWNLOAD) {
+      const bySeries = new Map<string, {info: SeriesInfo; items: Model[]}>();
+      group.items.forEach((m: Model) => {
+        const info = seriesOf(m);
+        if (!bySeries.has(info.name)) { bySeries.set(info.name, {info, items: []}); }
+        bySeries.get(info.name)!.items.push(m);
+      });
+      return (
+        <View>
+          <Text style={styles.featuredLabel}>Featured</Text>
+          <View style={styles.featuredCard}>
+            {[...bySeries.values()].map(({info, items}) => renderSeriesCard(info, items))}
+          </View>
+        </View>
+      );
+    }
     return (
       <ModelAccordion
         group={{...group, type: displayName}}

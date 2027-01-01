@@ -22,7 +22,7 @@ import {L10nContext} from '../../utils';
 import {t} from '../../locales';
 import {ROUTES} from '../../utils/navigationConstants';
 import {exportChatSession} from '../../utils/exportUtils';
-import LinearGradient from 'react-native-linear-gradient';
+import {BlueGradientBackground} from '../BlueGradientBackground';
 import {sidebarState, SIDEBAR_WIDE_BREAKPOINT} from './sidebarState';
 import {useWindowDimensions} from 'react-native';
 import {GridIcon} from '../../assets/icons';
@@ -582,11 +582,7 @@ export const SidebarContent: React.FC<DrawerContentComponentProps> = observer(
 
     return (
       <GestureHandlerRootView style={styles.sidebarContainer}>
-        <LinearGradient
-          colors={['#d9c2f2', '#e9dcfa', '#f6f0fd', '#ffffff']}
-          locations={[0, 0.35, 0.7, 1]}
-          style={styles.gradientFill}
-        />
+        <BlueGradientBackground />
         <View
           style={[
             styles.contentWrapper,

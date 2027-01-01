@@ -47,10 +47,7 @@ import {
   SearchProviderKeySheet,
   InputSlider,
 } from '../../components';
-import {AuthSheet} from '../../components/PalsHub';
-import {AccountCard} from './AccountCard';
 import {LocalApiServerCard} from './LocalApiServerCard';
-import {PurchasesCard} from './PurchasesCard';
 
 import {useTheme} from '../../hooks';
 
@@ -65,10 +62,8 @@ import {
   ttsStore,
   asrStore,
   searchProviderStore,
-  purchaseStore,
   voiceModeStore,
 } from '../../store';
-import {authService} from '../../services';
 import type {SearchProviderId} from '../../services/search/types';
 import {
   ASR_DISK_HEADROOM_FACTOR,
@@ -124,7 +119,6 @@ export const SettingsScreen: React.FC = observer(() => {
   const draftModelMenu = useMenuAnchor();
   const searchProviderMenu = useMenuAnchor();
   const [showHfTokenDialog, setShowHfTokenDialog] = useState(false);
-  const [showAuthSheet, setShowAuthSheet] = useState(false);
   const [showSearchKeySheet, setShowSearchKeySheet] = useState(false);
   const [gpuSupported, setGpuSupported] = useState(false);
   const [deviceOptions, setDeviceOptions] = useState<DeviceOption[]>([]);
@@ -363,8 +357,8 @@ export const SettingsScreen: React.FC = observer(() => {
           <Card elevation={0} style={styles.card}>
             <Card.Content>
               <List.Item title="Manage models" onPress={() => navigation.navigate(ROUTES.MODELS)} right={p => <List.Icon {...p} icon="chevron-right" />} />
-              <List.Item title="Personalisation" onPress={() => navigation.navigate(ROUTES.PALS)} right={p => <List.Icon {...p} icon="chevron-right" />} />
-              <List.Item title="About" description="Pocket-MoE 0.6.0 · Terms · Privacy · Licence" onPress={() => navigation.navigate(ROUTES.APP_INFO)} right={p => <List.Icon {...p} icon="chevron-right" />} />
+              <List.Item title="Benchmark" onPress={() => navigation.navigate(ROUTES.BENCHMARK)} right={p => <List.Icon {...p} icon="chevron-right" />} />
+              <List.Item title="About" description="Pocket-MoE 0.7.0 · Terms · Privacy · Licence" onPress={() => navigation.navigate(ROUTES.APP_INFO)} right={p => <List.Icon {...p} icon="chevron-right" />} />
             </Card.Content>
           </Card>
           {/* Model Initialization Settings */}
@@ -1610,10 +1604,10 @@ export const SettingsScreen: React.FC = observer(() => {
                   <View style={styles.switchContainer}>
                     <View style={styles.textContainer}>
                       <Text variant="titleMedium" style={styles.textLabel}>
-                        {l10n.settings.clearPalCaches}
+                        {'Clear caches'}
                       </Text>
                       <Text variant="labelSmall" style={styles.textDescription}>
-                        {l10n.settings.clearPalCachesDescription}
+                        {'Clear cached session files'}
                       </Text>
                     </View>
                     <Button
@@ -1624,7 +1618,7 @@ export const SettingsScreen: React.FC = observer(() => {
 
                           if (cacheInfo.fileCount === 0) {
                             Alert.alert(
-                              l10n.settings.clearPalCaches,
+                              'Clear caches',
                               l10n.settings.noCachesToClear,
                             );
                             return;
@@ -1661,7 +1655,7 @@ export const SettingsScreen: React.FC = observer(() => {
                                       {count: deletedCount.toString()},
                                     );
                                     Alert.alert(
-                                      l10n.settings.clearPalCaches,
+                                      'Clear caches',
                                       successMessage,
                                     );
                                   } catch (error) {
@@ -1670,7 +1664,7 @@ export const SettingsScreen: React.FC = observer(() => {
                                       error,
                                     );
                                     Alert.alert(
-                                      l10n.settings.clearPalCaches,
+                                      'Clear caches',
                                       l10n.settings.clearCachesError,
                                     );
                                   }
@@ -1681,7 +1675,7 @@ export const SettingsScreen: React.FC = observer(() => {
                         } catch (error) {
                           console.error('Failed to get cache info:', error);
                           Alert.alert(
-                            l10n.settings.clearPalCaches,
+                            'Clear caches',
                             l10n.settings.clearCachesError,
                           );
                         }
@@ -1754,17 +1748,6 @@ export const SettingsScreen: React.FC = observer(() => {
         providerLabel={activeSearchProvider?.label ?? activeSearchProviderId}
         onDismiss={() => setShowSearchKeySheet(false)}
       />
-      {showAuthSheet && (
-        <AuthSheet
-          isVisible={showAuthSheet}
-          onClose={() => {
-            setShowAuthSheet(false);
-            if (!authService.isAuthenticated) {
-              purchaseStore.cancelLinkRequest();
-            }
-          }}
-        />
-      )}
     </SafeAreaView>
   );
 });

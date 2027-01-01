@@ -6,7 +6,7 @@ export const createStyles = (theme: MD3Theme) =>
   StyleSheet.create({
     sidebarContainer: {
       flex: 1,
-      backgroundColor: theme.colors.surface,
+      backgroundColor: '#ffffff',
     },
     divider: {
       marginHorizontal: 16,
@@ -115,4 +115,12 @@ export const createStyles = (theme: MD3Theme) =>
       backgroundColor: theme.colors.outline,
       opacity: 0.3,
     },
+  
+    locallyHeader:{flexDirection:'row',alignItems:'center',justifyContent:'space-between',paddingHorizontal:16,paddingVertical:12},
+    locallyTitle:{fontSize:26,fontWeight:'700',color:'#111111'},
+    gearCircle:{width:44,height:44,borderRadius:22,backgroundColor:'#f2f0f7',alignItems:'center',justifyContent:'center'},
+    searchInput:{marginHorizontal:16,marginBottom:8,height:44,borderRadius:22,backgroundColor:'#f2f0f7',paddingHorizontal:16,fontSize:16,color:'#111111'},
+    recentLabel:{fontSize:15,fontWeight:'600',color:'#6f6a7a',paddingHorizontal:16,paddingVertical:8},
+    bottomBar:{flexDirection:'row',justifyContent:'flex-end',paddingHorizontal:16,paddingTop:8,backgroundColor:'#ffffff'},
+    composeCircle:{width:56,height:56,borderRadius:28,backgroundColor:'#111111',alignItems:'center',justifyContent:'center'},
   });

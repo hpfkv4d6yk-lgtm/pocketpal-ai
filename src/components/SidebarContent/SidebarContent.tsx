@@ -1,5 +1,5 @@
 import React, {useContext, useEffect, useState} from 'react';
-import {TouchableOpacity, View, Alert, SectionList} from 'react-native';
+import {TouchableOpacity, View, Alert, SectionList, TextInput, Pressable} from 'react-native';
 import {observer} from 'mobx-react';
 import {Divider, Drawer, Text} from 'react-native-paper';
 import {GestureHandlerRootView} from 'react-native-gesture-handler';
@@ -306,6 +306,7 @@ export const SidebarContent: React.FC<DrawerContentComponentProps> = observer(
   props => {
     const [menuVisible, setMenuVisible] = useState<string | null>(null);
     const [menuPosition, setMenuPosition] = useState({x: 0, y: 0});
+    const [search, setSearch] = useState('');
     const [sessionToRename, setSessionToRename] =
       useState<SessionMetaData | null>(null);
 
@@ -316,12 +317,16 @@ export const SidebarContent: React.FC<DrawerContentComponentProps> = observer(
 
     // Convert groupedSessions to SectionList format
     // observer() HOC handles MobX reactivity, transformation is cheap
-    const sections = Object.entries(chatSessionStore.groupedSessions).map(
-      ([dateLabel, sessions]) => ({
+    const sections = Object.entries(chatSessionStore.groupedSessions)
+      .map(([dateLabel, sessions]) => ({
         title: dateLabel,
-        data: sessions,
-      }),
-    );
+        data: search
+          ? sessions.filter(x =>
+              x.title.toLowerCase().includes(search.toLowerCase()),
+            )
+          : sessions,
+      }))
+      .filter(x => x.data.length > 0);
 
     useEffect(() => {
       chatSessionStore.loadSessionList();
@@ -543,8 +548,8 @@ export const SidebarContent: React.FC<DrawerContentComponentProps> = observer(
       ],
     );
 
-    // List header with main menu items
-    const ListHeaderComponent = React.useMemo(
+    // Original PocketPal buttons, below Recent (Locally layout)
+    const ListFooterComponent = React.useMemo(
       () => (
         <View>
           <Drawer.Section showDivider={false}>
@@ -629,6 +634,34 @@ export const SidebarContent: React.FC<DrawerContentComponentProps> = observer(
       [l10n, theme, styles, navigateTo, props.navigation],
     );
 
+    const ListHeaderComponent = (
+      <View>
+        <View style={styles.locallyHeader}>
+          <Pressable testID="drawer-gear" onPress={() => navigateTo(ROUTES.SETTINGS)} style={styles.gearCircle}>
+            <SettingsIcon width={22} height={22} stroke={theme.colors.primary} />
+          </Pressable>
+          <Text style={styles.locallyTitle}>Pocket-MoE</Text>
+          <View style={styles.gearCircle} />
+        </View>
+        <TextInput
+          value={search}
+          onChangeText={setSearch}
+          placeholder="Search"
+          placeholderTextColor="#8a8496"
+          style={styles.searchInput}
+          testID="drawer-search"
+        />
+        <Text style={styles.recentLabel}>Recent</Text>
+        <Drawer.Item
+          label="New chat"
+          icon={() => <EditIcon stroke={theme.colors.primary} />}
+          onPress={() => { chatSessionStore.resetActiveSession(); navigateTo(ROUTES.CHAT); }}
+          style={styles.menuDrawerItem}
+          testID="drawer-new-chat"
+        />
+      </View>
+    );
+
     return (
       <GestureHandlerRootView style={styles.sidebarContainer}>
         <View
@@ -674,10 +707,17 @@ export const SidebarContent: React.FC<DrawerContentComponentProps> = observer(
               renderItem={renderItem}
               renderSectionHeader={renderSectionHeader}
               ListHeaderComponent={ListHeaderComponent}
+              ListFooterComponent={ListFooterComponent}
               stickySectionHeadersEnabled={false}
               contentContainerStyle={styles.scrollViewContent}
             />
           )}
+        </View>
+        <View style={[styles.bottomBar, {paddingBottom: insets.bottom + 12}]}>
+          <Pressable testID="drawer-compose" style={styles.composeCircle}
+            onPress={() => { chatSessionStore.resetActiveSession(); navigateTo(ROUTES.CHAT); }}>
+            <EditIcon stroke="#ffffff" />
+          </Pressable>
         </View>
         <RenameModal
           visible={sessionToRename !== null}

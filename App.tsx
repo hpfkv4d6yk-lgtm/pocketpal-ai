@@ -2,6 +2,7 @@ import * as React from 'react';
 import {
   Appearance,
   Dimensions,
+  useWindowDimensions,
   StatusBar,
   StyleSheet,
   View,
@@ -61,6 +62,7 @@ import {
 } from './src/screens';
 import PalsScreen from './src/screens/PalsScreen';
 import {OnboardingStack} from './src/screens/OnboardingScreens';
+import {sidebarState, SIDEBAR_WIDE_BREAKPOINT} from './src/components/SidebarContent/sidebarState';
 
 // Check if app is in debug mode
 const isDebugMode = __DEV__;
@@ -101,6 +103,9 @@ const SwitchPoint: React.FC<SwitchPointProps> = observer(({drawer}) => {
 
 const App = observer(() => {
   const theme = useTheme();
+  const {width: windowWidth} = useWindowDimensions();
+  const isWide = windowWidth >= SIDEBAR_WIDE_BREAKPOINT;
+  const sidebarOpen = sidebarState.open;
   useNavigationBarAppearance();
   const styles = createStyles(theme);
   const currentL10n = l10n[uiStore.language];
@@ -144,9 +149,21 @@ const App = observer(() => {
                         <Drawer.Navigator
                           screenOptions={{
                             headerLeft: () => <HeaderLeft />,
+                            // Wide (tablet): permanent sidebar taking
+                            // layout space, collapsible to width 0.
+                            // Phone: front overlay drawer as before.
+                            drawerType: isWide ? 'permanent' : 'front',
+                            swipeEnabled: !isWide,
                             drawerStyle: {
-                              width:
-                                screenWidth > 400 ? 320 : screenWidth * 0.8,
+                              width: isWide
+                                ? sidebarOpen
+                                  ? 320
+                                  : 0
+                                : screenWidth > 400
+                                  ? 320
+                                  : screenWidth * 0.8,
+                              backgroundColor: 'transparent',
+                              borderRightWidth: 0,
                             },
                             headerStyle: {
                               backgroundColor: theme.colors.background,

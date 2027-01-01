@@ -24,6 +24,9 @@ export const createStyles = ({theme}: {theme: Theme}) =>
     button: {
       minWidth: 200,
     },
+    cardsWrap: {flexDirection: 'row', flexWrap: 'wrap', gap: 10, paddingHorizontal: 16, justifyContent: 'center'},
+    card: {width: '47%', borderRadius: 22, backgroundColor: 'rgba(233,228,245,0.9)', padding: 16, minHeight: 72, justifyContent: 'flex-end'},
+    cardText: {fontSize: 16, fontWeight: '600', color: '#111111'},
     logo: {
       width: 112,
       height: 112,

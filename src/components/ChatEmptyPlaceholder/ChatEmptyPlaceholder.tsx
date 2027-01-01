@@ -79,7 +79,14 @@ export const ChatEmptyPlaceholder = observer(
     const {title, description, buttonText, onPress} = getContent();
 
     if (hasActiveModel) {
-      return <View />;
+      const cards = ['Prepare', 'Plan', 'Code', 'Analyse'];
+      return (
+        <View style={[styles.cardsWrap, {marginBottom: bottomComponentHeight + 24}]}>
+          {cards.map(c => (
+            <View key={c} style={styles.card}><Text style={styles.cardText}>{c}</Text></View>
+          ))}
+        </View>
+      );
     }
     return (
       <View

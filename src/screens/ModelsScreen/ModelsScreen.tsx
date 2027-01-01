@@ -36,28 +36,21 @@ import {excludeModelsFromBackup} from '../../utils/backupExclusion';
 import {ErrorState} from '../../utils/errors';
 
 
-// --- Locally-style featured series (phase 4) ---
-// Group catalogue models into plain-language families. Technical detail
-// (quant, file, RAM) stays inside the expanded ModelCard, not the header.
-type SeriesInfo = {name: string; icon: string; blurb: string; recommended?: boolean};
-const SERIES: {match: RegExp; info: SeriesInfo}[] = [
-  {match: /bonsai/i, info: {name: 'Bonsai', icon: '🌿', blurb: 'PrismML ultra-efficient models, built for fast on-device answers.', recommended: true}},
-  {match: /lfm\s?3|lfm3/i, info: {name: 'LFM 3', icon: '◆', blurb: 'Liquid AI hybrid series, designed for on-device use, text and vision.'}},
-  {match: /lfm\s?2\.5|lfm2\.5/i, info: {name: 'LFM 2.5', icon: '◆', blurb: 'Liquid AI hybrid series, stronger than LFM 2 at the same size.', recommended: true}},
-  {match: /minicpm/i, info: {name: 'MiniCPM 5', icon: '▦', blurb: 'Compact models that punch above their size, good for documents.'}},
-  {match: /qwen/i, info: {name: 'Qwen3.5', icon: '◐', blurb: 'Alibaba all-rounders, strong chat and reasoning for their size.'}},
-  {match: /gemma/i, info: {name: 'Gemma', icon: '✦', blurb: 'Google open models, friendly general chat on device.'}},
-  {match: /spark/i, info: {name: 'Spark', icon: '✧', blurb: 'Small fast models for everyday questions.'}},
-  {match: /granite/i, info: {name: 'Granite', icon: '⬢', blurb: 'IBM models, tidy and reliable for work tasks.'}},
-  {match: /smollm/i, info: {name: 'SmolLM', icon: '○', blurb: 'Tiny models for the lightest phones.'}},
-  {match: /ministral|mistral/i, info: {name: 'Ministral', icon: '≋', blurb: 'Mistral small models with strong instruction following.'}},
-  {match: /aya/i, info: {name: 'Tiny Aya', icon: '◎', blurb: 'Multilingual small models.'}},
+// --- Pocket-MoE Expert Set (0.8.3, 4-<8GB tier) ---
+// Role cards, not company series. Quant hidden on card; expanded
+// ModelCard carries install detail. Preferred quant matched first.
+type ExpertInfo = {role:string; icon:string; modelName:string; blurb:string; match:RegExp; quant:RegExp};
+const EXPERTS: ExpertInfo[] = [
+ {role:'Translation',icon:'文A',modelName:'PLaMo 3 Translate 2B',blurb:'Precise translation between languages.',match:/plamo.*translate|translate.*2b/i,quant:/q4_k_m/i},
+ {role:'Writing + Roleplay',icon:'🌿',modelName:'Ternary Bonsai 2 4B',blurb:'Stories, writing and characters.',match:/bonsai.*4b|ternary.*bonsai/i,quant:/q2/i},
+ {role:'Agentic + Non-Hallucination',icon:'◆',modelName:'LFM3 1.7B',blurb:'Local workflow steps, careful grounded answers. Also the router.',match:/lfm3[- ]?1\.7b/i,quant:/q4_k_m/i},
+ {role:'RAG + Research',icon:'▦',modelName:'MiniCPM5 2B',blurb:'Documents, research and long reading.',match:/minicpm5[- ]?2b|minicpm.*2b/i,quant:/q4_k_m/i},
+ {role:'Code + Math + Reasoning',icon:'◐',modelName:'Qwen2.5 Coder 3B Instruct',blurb:'Programs, maths and step-by-step reasoning.',match:/qwen2\.5.*coder.*3b|coder.*3b.*instruct/i,quant:/q4_k_m/i},
 ];
-const seriesOf = (model: Model): SeriesInfo => {
-  const hit = SERIES.find(x => x.match.test(model.name));
-  if (hit) { return hit.info; }
-  const first = model.name.split(/[\s-]/)[0] || 'Other';
-  return {name: first, icon: '○', blurb: 'Local models ready to install.'};
+const expertItems = (e:ExpertInfo, items:Model[]):Model[] => {
+  const hit = items.filter(m=>e.match.test(m.name));
+  const preferred = hit.filter(m=>e.quant.test(m.name));
+  return preferred.length ? preferred : hit;
 };
 
 export const ModelsScreen: React.FC = observer(() => {
@@ -374,44 +367,24 @@ export const ModelsScreen: React.FC = observer(() => {
     uiStore.setValue('modelsScreen', 'expandedGroups', updatedExpandedGroups);
   };
 
-  const renderSeriesCard = (info: SeriesInfo, items: Model[]) => {
-    const expanded = !!expandedSeries[info.name];
-    const tags: {label: string; bg: string; fg: string}[] = [];
-    if (items.some(m => m.supportsThinking)) { tags.push({label: '💡 Thinking', bg: '#f3d9f7', fg: '#a21caf'}); }
-    if (items.some(m => m.supportsMultimodal)) { tags.push({label: '👁 Vision', bg: '#fef3c7', fg: '#b45309'}); }
-    if (info.recommended) { tags.push({label: '✓ Recommended', bg: '#d1fae5', fg: '#047857'}); }
+  const renderExpertCard = (e: ExpertInfo, items: Model[]) => {
+    const expanded = !!expandedSeries[e.role];
     return (
-      <View key={info.name} style={styles.seriesCard}>
-        <Pressable
-          testID={`series-${info.name}`}
-          onPress={() => { LayoutAnimation.configureNext({duration:380,update:{type:'spring',springDamping:0.85},create:{type:'spring',springDamping:0.85,property:'opacity'},delete:{type:'spring',springDamping:0.85,property:'opacity'}}); setExpandedSeries(prev => ({...prev, [info.name]: !prev[info.name]})); }}
+      <View key={e.role} style={styles.seriesCard}>
+        <Pressable testID={`expert-${e.role}`}
+          onPress={() => { LayoutAnimation.configureNext({duration:380,update:{type:'spring',springDamping:0.85},create:{type:'spring',springDamping:0.85,property:'opacity'},delete:{type:'spring',springDamping:0.85,property:'opacity'}}); setExpandedSeries(prev => ({...prev, [e.role]: !prev[e.role]})); }}
           style={styles.seriesHeader}>
           <View style={styles.seriesText}>
-            <View style={styles.seriesTitleRow}><View style={[styles.seriesAvatar,{backgroundColor:modelFamilyIcon(info.name).bg}]}><Text style={[styles.seriesAvatarGlyph,{color:modelFamilyIcon(info.name).fg}]}>{info.icon}</Text></View><Text style={styles.seriesName}>{info.name}</Text></View>
-            <Text style={styles.seriesBlurb}>{info.blurb}</Text>
-            <Text style={styles.seriesCount}>{items.length} model{items.length === 1 ? '' : 's'}</Text>
-            {tags.length > 0 && (
-              <View style={styles.tagRow}>
-                {tags.map(tag => (
-                  <View key={tag.label} style={[styles.tagPill, {backgroundColor: tag.bg}]}>
-                    <Text style={[styles.tagText, {color: tag.fg}]}>{tag.label}</Text>
-                  </View>
-                ))}
-              </View>
-            )}
+            <View style={styles.seriesTitleRow}><View style={[styles.seriesAvatar,{backgroundColor:modelFamilyIcon(e.modelName).bg}]}><Text style={[styles.seriesAvatarGlyph,{color:modelFamilyIcon(e.modelName).fg}]}>{e.icon}</Text></View><Text style={styles.seriesName}>{e.role}</Text></View>
+            <Text style={styles.seriesBlurb}>{e.modelName} · {e.blurb}</Text>
+            <View style={styles.tagRow}><View style={[styles.tagPill,{backgroundColor:'#d1fae5'}]}><Text style={[styles.tagText,{color:'#047857'}]}>✓ Expert set · 4–8GB</Text></View></View>
           </View>
           <Text style={styles.seriesChevron}>{expanded ? '⌄' : '›'}</Text>
         </Pressable>
-        {expanded &&
-          items.map(subItem => (
-            <ModelCard
-              key={subItem.id}
-              model={subItem}
-              activeModelId={activeModelId}
-              onOpenSettings={() => handleOpenSettings(subItem)}
-              onOpenServerDetails={handleOpenServerDetails}
-            />
-          ))}
+        {expanded && (items.length ? items.map(subItem => (
+            <ModelCard key={subItem.id} model={subItem} activeModelId={activeModelId}
+              onOpenSettings={() => handleOpenSettings(subItem)} onOpenServerDetails={handleOpenServerDetails} />
+          )) : <Text style={styles.seriesBlurb}>Not in catalogue yet — tap + and search “{e.modelName}” on Hugging Face to install.</Text>)}
       </View>
     );
   };
@@ -426,19 +399,13 @@ export const ModelsScreen: React.FC = observer(() => {
       group.type === UIStore.GROUP_KEYS.AVAILABLE_TO_DOWNLOAD
         ? l10n.models.labels.useAddButtonForMore
         : undefined;
-    // Featured series presentation for the download catalogue.
+    // Pocket-MoE Expert Set presentation for the download catalogue.
     if (!filters.includes('grouped') && group.type === UIStore.GROUP_KEYS.AVAILABLE_TO_DOWNLOAD) {
-      const bySeries = new Map<string, {info: SeriesInfo; items: Model[]}>();
-      group.items.forEach((m: Model) => {
-        const info = seriesOf(m);
-        if (!bySeries.has(info.name)) { bySeries.set(info.name, {info, items: []}); }
-        bySeries.get(info.name)!.items.push(m);
-      });
       return (
         <View>
-          <Text style={styles.featuredLabel}>Featured</Text>
+          <Text style={styles.featuredLabel}>Pocket-MoE Expert Set</Text>
           <View style={styles.featuredCard}>
-            {[...bySeries.values()].map(({info, items}) => renderSeriesCard(info, items))}
+            {EXPERTS.map(e => renderExpertCard(e, expertItems(e, group.items)))}
           </View>
         </View>
       );

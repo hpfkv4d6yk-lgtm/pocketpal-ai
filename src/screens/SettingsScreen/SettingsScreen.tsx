@@ -357,8 +357,9 @@ export const SettingsScreen: React.FC = observer(() => {
           <Card elevation={0} style={styles.card}>
             <Card.Content>
               <List.Item title="Manage models" onPress={() => navigation.navigate(ROUTES.MODELS)} right={p => <List.Icon {...p} icon="chevron-right" />} />
+              <List.Item title="Routing Table" description="Active tags and expert models" onPress={() => navigation.navigate(ROUTES.ROUTING_TABLE)} right={p => <List.Icon {...p} icon="chevron-right" />} />
               <List.Item title="Benchmark" onPress={() => navigation.navigate(ROUTES.BENCHMARK)} right={p => <List.Icon {...p} icon="chevron-right" />} />
-              <List.Item title="About" description="Pocket-MoE 0.7.0 · Terms · Privacy · Licence" onPress={() => navigation.navigate(ROUTES.APP_INFO)} right={p => <List.Icon {...p} icon="chevron-right" />} />
+              <List.Item title="About" description="Pocket-MoE 0.8.3 · Terms · Privacy · Licence" onPress={() => navigation.navigate(ROUTES.APP_INFO)} right={p => <List.Icon {...p} icon="chevron-right" />} />
             </Card.Content>
           </Card>
           {/* Model Initialization Settings */}

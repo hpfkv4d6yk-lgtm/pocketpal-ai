@@ -166,7 +166,7 @@ const App = observer(() => {
                               borderRightWidth: 0,
                             },
                             headerStyle: {
-                              backgroundColor: theme.colors.background,
+                              backgroundColor: 'rgba(250,248,253,0.55)', // Liquid Glass top bar
                             },
                             headerTintColor: theme.colors.onBackground,
                             headerTitleStyle: styles.headerTitle,

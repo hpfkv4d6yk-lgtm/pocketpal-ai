@@ -18,7 +18,7 @@ export const ChatHeaderTitle: React.FC = observer(() => {
   React.useEffect(() => spring(chev, visible ? 1 : 0), [visible]); // eslint-disable-line
   const active = modelStore.activeModel;
   const name = cleanModelName(active?.name);
-  const models = modelStore.availableModels;
+  const models = modelStore.availableModels ?? [];
   return (
     <View style={styles.container}>
       <Menu
@@ -49,7 +49,7 @@ export const ChatHeaderTitle: React.FC = observer(() => {
           models.map(model => (
             <Menu.Item
               key={model.id}
-              label={cleanModelName(model.name)}
+              label={cleanModelName(model?.name)}
               selectable
               selected={model.id === modelStore.activeModelId}
               onPress={() => { modelStore.selectModel(model); setVisible(false); }}

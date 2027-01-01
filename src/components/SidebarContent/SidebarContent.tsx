@@ -320,7 +320,7 @@ export const SidebarContent: React.FC<DrawerContentComponentProps> = observer(
         title: dateLabel,
         data: search
           ? sessions.filter(x =>
-              x.title.toLowerCase().includes(search.toLowerCase()),
+              (x.title || '').toLowerCase().includes(search.toLowerCase()),
             )
           : sessions,
       }))

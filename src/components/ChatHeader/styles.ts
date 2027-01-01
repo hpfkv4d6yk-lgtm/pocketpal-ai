@@ -1,11 +1,44 @@
 import {StyleSheet} from 'react-native';
-// Liquid Glass: translucent fill, specular top border, soft purple shadow.
-// No blur dep in package.json, so no new native module.
-export const styles = StyleSheet.create({
-  container: {flexShrink: 1, alignItems: 'center'},
-  glassPill: {flexDirection:'row',alignItems:'center',gap:8,paddingHorizontal:14,paddingVertical:8,borderRadius:999,backgroundColor:'rgba(255,255,255,0.85)',borderWidth:1,borderColor:'rgba(255,255,255,0.75)',borderTopColor:'rgba(255,255,255,0.95)',shadowColor:'#000000',shadowOpacity:0.16,shadowRadius:16,shadowOffset:{width:0,height:6},elevation:4},
-  avatar:{width:30,height:30,borderRadius:15,alignItems:'center',justifyContent:'center',borderWidth:1,borderColor:'rgba(255,255,255,0.8)'},
-  avatarGlyph:{fontSize:14,fontWeight:'700'},
-  title: {fontSize: 17, fontWeight: '600', color: '#111111'},
-  chevron: {color: '#555555', fontSize: 18, fontWeight: '600'},
-});
+import {Theme} from '../../utils/types';
+import {EdgeInsets} from 'react-native-safe-area-context';
+
+export const createStyles = ({
+  theme,
+  insets,
+  headerHeight,
+}: {
+  theme: Theme;
+  insets: EdgeInsets;
+  headerHeight: number;
+}) =>
+  StyleSheet.create({
+    container: {
+      height: headerHeight,
+      paddingTop: insets.top,
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      gap: 10,
+    },
+    leftSection: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 10,
+      flexShrink: 1,
+    },
+    menuIcon: {
+      height: 40,
+      width: 40,
+      justifyContent: 'center',
+      alignItems: 'center',
+    },
+    headerWithoutDivider: {
+      elevation: 0,
+      shadowOpacity: 0,
+      borderBottomWidth: 0,
+      backgroundColor: theme.colors.background,
+    },
+    headerWithDivider: {
+      backgroundColor: theme.colors.background,
+    },
+  });

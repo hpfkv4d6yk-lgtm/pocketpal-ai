@@ -61,7 +61,6 @@ import {
   DevToolsScreen,
 } from './src/screens';
 import PalsScreen from './src/screens/PalsScreen';
-import {RoutingTableScreen} from './src/screens/RoutingTableScreen/RoutingTableScreen';
 import {OnboardingStack} from './src/screens/OnboardingScreens';
 import {sidebarState, SIDEBAR_WIDE_BREAKPOINT} from './src/components/SidebarContent/sidebarState';
 
@@ -208,7 +207,6 @@ const App = observer(() => {
                               title: currentL10n.screenTitles.benchmark,
                             }}
                           />
-                          <Drawer.Screen name={ROUTES.ROUTING_TABLE} component={gestureHandlerRootHOC(RoutingTableScreen)} options={{drawerItemStyle:{display:'none'},headerShown:false}} />
                           <Drawer.Screen
                             name={ROUTES.SETTINGS}
                             component={gestureHandlerRootHOC(SettingsScreen)}

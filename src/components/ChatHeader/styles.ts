@@ -18,8 +18,10 @@ export const createStyles = ({
       flexDirection: 'row',
       justifyContent: 'space-between',
       alignItems: 'center',
-      gap: 10,
+      paddingHorizontal: 12,
     },
+    centerSection: {flex: 1, alignItems: 'center', justifyContent: 'center'},
+    rightSection: {minWidth: 48, alignItems: 'flex-end', justifyContent: 'center'},
     leftSection: {
       flexDirection: 'row',
       alignItems: 'center',
@@ -36,9 +38,9 @@ export const createStyles = ({
       elevation: 0,
       shadowOpacity: 0,
       borderBottomWidth: 0,
-      backgroundColor: theme.colors.background,
+      backgroundColor: 'transparent',
     },
     headerWithDivider: {
-      backgroundColor: theme.colors.background,
+      backgroundColor: 'transparent',
     },
   });

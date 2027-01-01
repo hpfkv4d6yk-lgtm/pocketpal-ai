@@ -15,7 +15,8 @@ import {debounce} from 'lodash';
 import {observer} from 'mobx-react-lite';
 import {toJS} from 'mobx';
 import {SafeAreaView} from 'react-native-safe-area-context';
-import {useIsFocused} from '@react-navigation/native';
+import {useIsFocused, useNavigation} from '@react-navigation/native';
+import {ROUTES} from '../../utils/navigationConstants';
 import {
   Switch,
   Text,
@@ -109,6 +110,7 @@ export const SettingsScreen: React.FC = observer(() => {
   const theme = useTheme();
   const styles = createStyles(theme);
   const isFocused = useIsFocused();
+  const navigation = useNavigation<any>();
   const [contextSize, setContextSize] = useState(
     modelStore.contextInitParams.n_ctx.toString(),
   );
@@ -357,6 +359,14 @@ export const SettingsScreen: React.FC = observer(() => {
         <ScrollView
           contentContainerStyle={styles.container}
           keyboardShouldPersistTaps="handled">
+          {/* Pocket-MoE grouped top (Locally-style) */}
+          <Card elevation={0} style={styles.card}>
+            <Card.Content>
+              <List.Item title="Manage models" onPress={() => navigation.navigate(ROUTES.MODELS)} right={p => <List.Icon {...p} icon="chevron-right" />} />
+              <List.Item title="Personalisation" onPress={() => navigation.navigate(ROUTES.PALS)} right={p => <List.Icon {...p} icon="chevron-right" />} />
+              <List.Item title="About" description="Pocket-MoE 0.6.0 · Terms · Privacy · Licence" onPress={() => navigation.navigate(ROUTES.APP_INFO)} right={p => <List.Icon {...p} icon="chevron-right" />} />
+            </Card.Content>
+          </Card>
           {/* Model Initialization Settings */}
           <Card elevation={0} style={styles.card}>
             <Card.Title title={l10n.settings.modelInitializationSettings} />
@@ -1685,9 +1695,7 @@ export const SettingsScreen: React.FC = observer(() => {
             </Card>
           )}
 
-          <PurchasesCard onSignInPress={() => setShowAuthSheet(true)} />
-
-          <AccountCard />
+          {/* Purchases/Account hidden: no login/paid UI */}
 
           <LocalApiServerCard />
 

@@ -10,7 +10,7 @@ export const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: 'rgba(255,255,255,0.75)',
     borderTopColor: 'rgba(255,255,255,0.95)',
-    shadowColor: '#7c4dff',
+    shadowColor: '#000000',
     shadowOpacity: 0.14,
     shadowRadius: 14,
     shadowOffset: {width: 0, height: 6},

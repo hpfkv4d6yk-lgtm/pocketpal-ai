@@ -5,11 +5,10 @@ import {Text} from 'react-native-paper';
 import {styles} from './styles';
 import {Menu} from '../Menu';
 import {modelStore} from '../../store';
-import {formatNumber} from '../../utils';
-import {cleanModelName, modelFamilyIcon} from '../../utils/modelDisplayName';
+import {cleanModelName} from '../../utils/modelDisplayName';
+import {ModelIcon} from '../ModelIcon/ModelIcon';
 
-// Pocket-MoE 0.8.1: Liquid Glass model selector, family icon, clean names
-// (quant variants hidden), spring press + chevron.
+// Pocket-MoE 0.8.4: clean name only (no duplicate params), official-ish family icon.
 export const ChatHeaderTitle: React.FC = observer(() => {
   const [visible, setVisible] = React.useState(false);
   const scale = React.useRef(new Animated.Value(1)).current;
@@ -19,7 +18,6 @@ export const ChatHeaderTitle: React.FC = observer(() => {
   React.useEffect(() => spring(chev, visible ? 1 : 0), [visible]); // eslint-disable-line
   const active = modelStore.activeModel;
   const name = cleanModelName(active?.name);
-  const icon = modelFamilyIcon(active?.name);
   const models = modelStore.availableModels;
   return (
     <View style={styles.container}>
@@ -36,9 +34,7 @@ export const ChatHeaderTitle: React.FC = observer(() => {
               onPressOut={() => spring(scale, 1)}
               onPress={() => setVisible(true)}
               style={styles.glassPill}>
-              <View style={[styles.avatar, {backgroundColor: icon.bg}]}>
-                <Text style={[styles.avatarGlyph, {color: icon.fg}]}>{icon.glyph}</Text>
-              </View>
+              <ModelIcon name={active?.name} size={30} />
               <Text numberOfLines={1} style={styles.title}>{name}</Text>
               <Animated.Text
                 style={[styles.chevron, {transform: [{rotate: chev.interpolate({inputRange: [0, 1], outputRange: ['0deg', '90deg']})}]}]}>
@@ -53,7 +49,7 @@ export const ChatHeaderTitle: React.FC = observer(() => {
           models.map(model => (
             <Menu.Item
               key={model.id}
-              label={`${modelFamilyIcon(model.name).glyph}  ${cleanModelName(model.name)}${model.params > 0 ? `  ${formatNumber(model.params, 2, true, false)}` : ''}`}
+              label={cleanModelName(model.name)}
               selectable
               selected={model.id === modelStore.activeModelId}
               onPress={() => { modelStore.selectModel(model); setVisible(false); }}

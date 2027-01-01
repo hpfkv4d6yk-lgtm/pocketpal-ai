@@ -1,4 +1,4 @@
-import {modelFamilyIcon} from '../../utils/modelDisplayName';
+import {ModelIcon} from '../../components/ModelIcon/ModelIcon';
 import React, {useState, useContext, useEffect} from 'react';
 import {FlatList, RefreshControl, Platform, Alert, View, Pressable, LayoutAnimation} from 'react-native';
 import {Text} from 'react-native-paper';
@@ -375,7 +375,7 @@ export const ModelsScreen: React.FC = observer(() => {
           onPress={() => { LayoutAnimation.configureNext({duration:380,update:{type:'spring',springDamping:0.85},create:{type:'spring',springDamping:0.85,property:'opacity'},delete:{type:'spring',springDamping:0.85,property:'opacity'}}); setExpandedSeries(prev => ({...prev, [e.role]: !prev[e.role]})); }}
           style={styles.seriesHeader}>
           <View style={styles.seriesText}>
-            <View style={styles.seriesTitleRow}><View style={[styles.seriesAvatar,{backgroundColor:modelFamilyIcon(e.modelName).bg}]}><Text style={[styles.seriesAvatarGlyph,{color:modelFamilyIcon(e.modelName).fg}]}>{e.icon}</Text></View><Text style={styles.seriesName}>{e.role}</Text></View>
+            <View style={styles.seriesTitleRow}><ModelIcon name={e.modelName} size={34} /><Text style={styles.seriesName}>{e.role}</Text></View>
             <Text style={styles.seriesBlurb}>{e.modelName} · {e.blurb}</Text>
             <View style={styles.tagRow}><View style={[styles.tagPill,{backgroundColor:'#d1fae5'}]}><Text style={[styles.tagText,{color:'#047857'}]}>✓ Expert set · 4–8GB</Text></View></View>
           </View>

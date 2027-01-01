@@ -119,8 +119,8 @@ export const createStyles = (theme: MD3Theme) =>
   
     locallyHeader:{flexDirection:'row',alignItems:'center',justifyContent:'space-between',paddingHorizontal:16,paddingVertical:12},
     locallyTitle:{fontSize:26,fontWeight:'700',color:'#111111'},
-    gearCircle:{width:48,height:48,borderRadius:24,backgroundColor:'rgba(255,255,255,0.65)',alignItems:'center',justifyContent:'center'},
-    searchInput:{marginHorizontal:16,marginBottom:8,height:48,borderRadius:24,backgroundColor:'rgba(255,255,255,0.55)',paddingHorizontal:16,fontSize:16,color:'#111111'},
+    gearCircle:{width:48,height:48,borderRadius:24,backgroundColor:'rgba(255,255,255,0.45)',borderWidth:1,borderColor:'rgba(255,255,255,0.75)',borderTopColor:'rgba(255,255,255,0.95)',shadowColor:'#7c4dff',shadowOpacity:0.14,shadowRadius:14,shadowOffset:{width:0,height:6},elevation:4,alignItems:'center',justifyContent:'center'},
+    searchInput:{marginHorizontal:16,marginBottom:8,height:48,borderRadius:24,backgroundColor:'rgba(255,255,255,0.42)',borderWidth:1,borderColor:'rgba(255,255,255,0.75)',borderTopColor:'rgba(255,255,255,0.95)',shadowColor:'#7c4dff',shadowOpacity:0.14,shadowRadius:14,shadowOffset:{width:0,height:6},elevation:4,paddingHorizontal:16,fontSize:16,color:'#111111'},
     recentLabel:{fontSize:15,fontWeight:'600',color:'#6f6a7a',paddingHorizontal:16,paddingVertical:8},
     bottomBar:{flexDirection:'row',justifyContent:'flex-end',paddingHorizontal:16,paddingTop:8,backgroundColor:'transparent'},
     composeCircle:{width:56,height:56,borderRadius:28,backgroundColor:'#111111',alignItems:'center',justifyContent:'center'},

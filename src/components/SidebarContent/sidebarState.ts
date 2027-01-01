@@ -1,4 +1,17 @@
+import {LayoutAnimation, Platform, UIManager} from 'react-native';
 import {makeAutoObservable} from 'mobx';
+
+if (Platform.OS === 'android' && UIManager.setLayoutAnimationEnabledExperimental) {
+  UIManager.setLayoutAnimationEnabledExperimental(true);
+}
+// iOS-style spring for sidebar/top-bar window swap (no new native dep).
+export const springLayout = () =>
+  LayoutAnimation.configureNext({
+    duration: 420,
+    create: {type: 'spring', springDamping: 0.82, property: 'opacity'},
+    update: {type: 'spring', springDamping: 0.82},
+    delete: {type: 'spring', springDamping: 0.82, property: 'opacity'},
+  });
 
 // Shared sidebar visibility. On wide screens (tablet) the drawer is
 // permanent and takes layout space; collapsing sets open=false and the
@@ -10,6 +23,7 @@ class SidebarState {
     makeAutoObservable(this);
   }
   setOpen(value: boolean) {
+    springLayout();
     this.open = value;
   }
 }

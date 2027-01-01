@@ -29,9 +29,9 @@ const LIGHT_PRIMARY = '#111111';
 const LIGHT_SECONDARY = '#7c4dff';
 const LIGHT_TERTIARY = '#8b5cf6';
 const LIGHT_ERROR = '#FF653F';
-const LIGHT_BACKGROUND = '#efe6fb';
+const LIGHT_BACKGROUND = '#f6f0fd';
 const LIGHT_ON_BACKGROUND = '#111111';
-const LIGHT_SURFACE = '#faf8fd';
+const LIGHT_SURFACE = '#ffffff';
 const LIGHT_ON_SURFACE = '#333333';
 const LIGHT_INVERSE_ON_SURFACE = '#fcfcfc';
 

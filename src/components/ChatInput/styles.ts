@@ -22,8 +22,9 @@ export const createStyles = ({
       borderRadius: 100,
     },
     plusButton: {
-      height: 28,
-      width: 28,
+      height: 36,
+      width: 36,
+      backgroundColor: 'rgba(255,255,255,0.85)',
       alignItems: 'center',
       justifyContent: 'center',
       borderRadius: 100,
@@ -89,8 +90,9 @@ export const createStyles = ({
     inputContainer: {
       flex: 1,
       flexDirection: 'column',
-      borderRadius: 12,
+      borderRadius: 28,
       overflow: 'hidden',
+      backgroundColor: '#ffffff',
     },
     textInputArea: {
       flex: 1,
@@ -224,9 +226,10 @@ export const createStyles = ({
     },
 
     stopButton: {
-      width: 48,
-      height: 48,
-      borderRadius: 24,
+      width: 44,
+      height: 44,
+      borderRadius: 22,
+      backgroundColor: '#111111',
       justifyContent: 'center',
       alignItems: 'center',
       marginBottom: 8,

@@ -1,5 +1,6 @@
 import React, {useMemo, useRef, ReactNode, useState} from 'react';
 import {StyleSheet, View} from 'react-native';
+import LinearGradient from 'react-native-linear-gradient';
 
 import {observer} from 'mobx-react';
 import {runInAction} from 'mobx';
@@ -305,7 +306,8 @@ export const ChatScreen: React.FC = observer(() => {
   // Otherwise, show the regular chat view
   return (
     <VoiceModeControlsContext.Provider value={voiceControls}>
-      <View
+      <LinearGradient
+        colors={['#c9a7eb', '#dcc7f5', '#efe6fb', '#faf8fd', '#ffffff']}
         style={styles.chat}
         importantForAccessibility={chatCovered ? 'no-hide-descendants' : 'auto'}
         accessibilityElementsHidden={chatCovered}>
@@ -339,10 +341,10 @@ export const ChatScreen: React.FC = observer(() => {
               ? modelStore.isContextLoading
                 ? l10n.chat.loadingModel
                 : l10n.chat.modelNotLoaded
-              : l10n.chat.typeYourMessage,
+              : 'Ask anything',
           }}
         />
-      </View>
+      </LinearGradient>
       {voiceModeStore.isFullViewOpen && <VoiceModeView />}
       {teaserOpen && (
         <VoiceTeaser

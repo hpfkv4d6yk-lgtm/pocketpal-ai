@@ -35,8 +35,8 @@ const RemoteIcon = (props: IconComponentProps): React.ReactNode => (
 
 export const FABGroup: React.FC<FABGroupProps> = ({
   onAddHFModel,
-  onAddLocalModel,
-  onAddRemoteModel,
+  onAddLocalModel: _onAddLocalModel,
+  onAddRemoteModel: _onAddRemoteModel,
   onManageServers,
   hasServers,
 }) => {
@@ -59,26 +59,6 @@ export const FABGroup: React.FC<FABGroupProps> = ({
           onAddHFModel();
         },
       },
-      {
-        testID: 'local-fab',
-        icon: 'folder-plus',
-        label: l10n.models.buttons.addLocalModel,
-        accessibilityLabel: l10n.models.buttons.addLocalModel,
-        style: styles.actionButton,
-        onPress: () => {
-          onAddLocalModel();
-        },
-      },
-      {
-        testID: 'remote-fab',
-        icon: RemoteIcon,
-        label: l10n.settings.addRemoteModel,
-        accessibilityLabel: l10n.settings.addRemoteModel,
-        style: styles.actionButton,
-        onPress: () => {
-          onAddRemoteModel();
-        },
-      },
     ];
     if (hasServers && onManageServers) {
       items.push({
@@ -96,8 +76,6 @@ export const FABGroup: React.FC<FABGroupProps> = ({
   }, [
     l10n,
     onAddHFModel,
-    onAddLocalModel,
-    onAddRemoteModel,
     onManageServers,
     hasServers,
     styles.actionButton,

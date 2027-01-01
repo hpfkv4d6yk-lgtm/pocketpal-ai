@@ -1,5 +1,6 @@
+import {modelFamilyIcon} from '../../utils/modelDisplayName';
 import React, {useState, useContext, useEffect} from 'react';
-import {FlatList, RefreshControl, Platform, Alert, View, Pressable} from 'react-native';
+import {FlatList, RefreshControl, Platform, Alert, View, Pressable, LayoutAnimation} from 'react-native';
 import {Text} from 'react-native-paper';
 
 import {reaction, computed} from 'mobx';
@@ -383,10 +384,10 @@ export const ModelsScreen: React.FC = observer(() => {
       <View key={info.name} style={styles.seriesCard}>
         <Pressable
           testID={`series-${info.name}`}
-          onPress={() => setExpandedSeries(prev => ({...prev, [info.name]: !prev[info.name]}))}
+          onPress={() => { LayoutAnimation.configureNext({duration:380,update:{type:'spring',springDamping:0.85},create:{type:'spring',springDamping:0.85,property:'opacity'},delete:{type:'spring',springDamping:0.85,property:'opacity'}}); setExpandedSeries(prev => ({...prev, [info.name]: !prev[info.name]})); }}
           style={styles.seriesHeader}>
           <View style={styles.seriesText}>
-            <Text style={styles.seriesName}>{info.icon}  {info.name}</Text>
+            <View style={styles.seriesTitleRow}><View style={[styles.seriesAvatar,{backgroundColor:modelFamilyIcon(info.name).bg}]}><Text style={[styles.seriesAvatarGlyph,{color:modelFamilyIcon(info.name).fg}]}>{info.icon}</Text></View><Text style={styles.seriesName}>{info.name}</Text></View>
             <Text style={styles.seriesBlurb}>{info.blurb}</Text>
             <Text style={styles.seriesCount}>{items.length} model{items.length === 1 ? '' : 's'}</Text>
             {tags.length > 0 && (

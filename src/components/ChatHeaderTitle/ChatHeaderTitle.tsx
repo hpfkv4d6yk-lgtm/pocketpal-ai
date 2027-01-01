@@ -1,30 +1,16 @@
-import React, {useContext} from 'react';
+import React from 'react';
 import {View} from 'react-native';
 import {observer} from 'mobx-react';
 import {Text} from 'react-native-paper';
-
 import {styles} from './styles';
-import {chatSessionStore, modelStore} from '../../store';
-import {L10nContext} from '../../utils';
-
+import {modelStore} from '../../store';
+// Pocket-MoE: centered plain-text model selector (spec). Tap handling /
+// dropdown is phase 2; name falls back to Router label.
 export const ChatHeaderTitle: React.FC = observer(() => {
-  const l10n = useContext(L10nContext);
-  const activeSessionId = chatSessionStore.activeSessionId;
-  const activeSession = chatSessionStore.sessions.find(
-    session => session.id === activeSessionId,
-  );
-  const activeModel = modelStore.activeModel;
-
+  const name = modelStore.activeModel?.name || 'Pocket-MoE Router';
   return (
     <View style={styles.container}>
-      <Text numberOfLines={1} variant="titleSmall">
-        {activeSession?.title || l10n.components.chatHeaderTitle.defaultTitle}
-      </Text>
-      {activeModel?.name && (
-        <Text numberOfLines={1} variant="bodySmall">
-          {activeModel?.name}
-        </Text>
-      )}
+      <Text numberOfLines={1} style={styles.title}>{name} <Text style={styles.chevron}>›</Text></Text>
     </View>
   );
 });

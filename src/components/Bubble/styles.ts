@@ -19,17 +19,10 @@ export const styles = ({
         !currentUserIsAuthor || message.type === 'image'
           ? 'transparent' //theme.colors.secondary
           : theme.colors.authorBubbleBackground,
-      borderBottomLeftRadius:
-        currentUserIsAuthor || roundBorder
-          ? theme.borders.messageBorderRadius
-          : 0,
-      borderBottomRightRadius: currentUserIsAuthor
-        ? roundBorder
-          ? theme.borders.messageBorderRadius
-          : 0
-        : theme.borders.messageBorderRadius,
+      borderBottomLeftRadius: 24,
+      borderBottomRightRadius: currentUserIsAuthor ? 8 : 24,
       borderColor: 'transparent',
-      borderRadius: theme.borders.messageBorderRadius,
+      borderRadius: 24,
       overflow: 'hidden',
     },
     dateHeader0: {

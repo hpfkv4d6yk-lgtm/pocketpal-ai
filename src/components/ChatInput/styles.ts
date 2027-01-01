@@ -24,7 +24,9 @@ export const createStyles = ({
     plusButton: {
       height: 36,
       width: 36,
-      backgroundColor: 'rgba(255,255,255,0.85)',
+      backgroundColor: '#ffffff',
+      borderWidth: 1,
+      borderColor: 'rgba(0,0,0,0.08)',
       alignItems: 'center',
       justifyContent: 'center',
       borderRadius: 100,

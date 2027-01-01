@@ -307,7 +307,8 @@ export const ChatScreen: React.FC = observer(() => {
   return (
     <VoiceModeControlsContext.Provider value={voiceControls}>
       <LinearGradient
-        colors={['#c9a7eb', '#dcc7f5', '#efe6fb', '#faf8fd', '#ffffff']}
+        colors={['#d9c2f2', '#e9dcfa', '#f6f0fd', '#ffffff']}
+        locations={[0, 0.35, 0.65, 1]}
         style={styles.chat}
         importantForAccessibility={chatCovered ? 'no-hide-descendants' : 'auto'}
         accessibilityElementsHidden={chatCovered}>
